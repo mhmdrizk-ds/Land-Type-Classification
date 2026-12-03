@@ -265,17 +265,17 @@ python -m unittest discover -s Web_App/tests -v
 streamlit run Web_App/app.py
 ```
 
-Open the local URL Streamlit prints (usually `http://localhost:8501`) in Chrome. You can select **ResNet50 RGB** or **EfficientNet-B0 RGB** under the first tab or upload a properly formatted 13-band TIFF in the second tab. Each prediction shows the winning class, a softmax score, and the Top 3 scores.
+Open the local URL Streamlit prints (usually `http://localhost:8501`) in Chrome. Use **Classify an Image** to upload an RGB image or a compatible 13-band TIFF. The app identifies the input and selects a model automatically. Use **Classify a Location** to analyze recent Sentinel-2 imagery. Each prediction shows the winning class, a softmax score, and the Top 3 scores.
 
 The app runs **on CPU**, lazily loading only the selected model and releasing duplicate weight tensors to reduce memory usage on the free cloud tier. A GPU is not required for inference.
 
 ### Testing a real image
 
 1. Obtain a **EuroSAT RGB JPG/PNG** patch you are licensed to use.
-2. Open the **RGB Image** tab.
-3. Upload the image, choose the RGB model, and click **Classify Image**.
+2. Open the **Classify an Image** tab and upload the image.
+3. Check the detected image type and selected model, then click **Classify Image**.
 4. Examine the predicted class and Top 3 scores.
-5. For the multispectral model, use an authentic **13-band EuroSAT-compatible GeoTIFF**, confirm its ordering/scale, then classify under the second tab.
+5. To test the multispectral model, upload a **13-band EuroSAT-compatible TIFF** in the same tab. Confirm the band order and pixel scale if the TIFF has no band labels.
 
 Do not use an ordinary smartphone photo to validate EuroSAT classification accuracy.
 
